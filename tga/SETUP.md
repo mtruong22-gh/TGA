@@ -32,23 +32,16 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 - Name: `IG_ACCESS_TOKEN`
 - Value: the token
 
-## 4. Host the images (important)
-Instagram downloads each image from a **public URL**. This repo is currently
-**private**, so the images aren't reachable and the posting job will stop with a clear
-error. Choose one:
+## 4. Host the images
+Instagram downloads each image from a **public URL**. This repo (`mtruong22-gh/TGA`) is
+**public**, so images are served from
+`raw.githubusercontent.com/mtruong22-gh/TGA/main/tga/media/...`. The repo contains no
+secrets: the token lives only in GitHub Secrets. To use another host, set `IMAGE_BASE_URL`
+in the workflow.
 
-- **Make this repo public** (Settings → General → Danger zone → Change visibility).
-  The repo contains no secrets: the token lives only in GitHub Secrets. The images and
-  captions are public anyway once posted. This is the simplest option.
-- **Or** put the `tga/` folder and `.github/workflows/tga-post.yml` in a new
-  public repo and add the secret there.
-
-Images are served from `raw.githubusercontent.com/<owner>/<repo>/<branch>/tga/media/...`.
-To use another host, set `IMAGE_BASE_URL` in the workflow.
-
-## 5. Merge to `main`
-GitHub only runs scheduled workflows from the **default branch**. Merge the
-`claude/wonderful-maxwell-bhhrxo` branch into `main`.
+## 5. Default branch
+GitHub only runs scheduled workflows from the **default branch** (`main`), which is where
+this code lives. Nothing to merge.
 
 ## 6. Test before going live
 Repo → **Actions → TGA daily post → Run workflow**
